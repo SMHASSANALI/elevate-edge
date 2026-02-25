@@ -1,7 +1,8 @@
- "use client";
+"use client";
 
 import { motion } from "motion/react";
 import Button from "./Button";
+import { Magnetic } from "./MagneticWrapper";
 
 const heading = "Scale without burning out your operators.";
 
@@ -87,9 +88,7 @@ export default function Hero() {
                 <motion.span
                   variants={wordVariants}
                   className={`inline-block ${
-                    word === "burning" || word === "out"
-                      ? "relative"
-                      : ""
+                    word === "burning" || word === "out" ? "relative" : ""
                   }`}
                 >
                   {word}
@@ -121,18 +120,20 @@ export default function Hero() {
             <Button className="px-8 py-3 text-sm md:text-base">
               Book a strategy call
             </Button>
-            <button className="group inline-flex items-center gap-2 text-sm text-neutral-500 transition-colors hover:text-neutral-900">
-              <span className="relative">
-                See how the process works
-                <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-neutral-400 transition-transform duration-300 group-hover:scale-x-100" />
-              </span>
-              <span
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-neutral-300 text-[11px]
-                group-hover:border-neutral-900 group-hover:bg-neutral-900 group-hover:text-white transition-colors"
-              >
-                ↗
-              </span>
-            </button>
+            <Magnetic>
+              <button className="group inline-flex items-center gap-2 text-sm text-neutral-500 transition-colors hover:text-neutral-100">
+                <span className="relative">
+                  See how the process works
+                  <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-neutral-400 transition-transform duration-300 group-hover:scale-x-100" />
+                </span>
+                <span
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-neutral-300 text-[11px]
+"
+                >
+                  ↗
+                </span>
+              </button>
+            </Magnetic>
           </motion.div>
 
           <motion.div
@@ -167,7 +168,9 @@ export default function Hero() {
               </p>
               <p className="mt-2 text-lg font-medium text-neutral-900">
                 3–9 months
-                <span className="ml-1 text-xs text-neutral-500">fractional</span>
+                <span className="ml-1 text-xs text-neutral-500">
+                  fractional
+                </span>
               </p>
             </div>
           </motion.div>

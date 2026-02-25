@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { TbArrowRight } from "react-icons/tb";
+import { Magnetic } from "./MagneticWrapper";
 
 const OverlapButton = ({ text = "Learn More" }) => {
   const divVariants = {

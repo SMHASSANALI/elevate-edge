@@ -2,6 +2,8 @@
 import { Inter, Space_Grotesk } from "next/font/google";
 import Providers from "./providers";
 import "./globals.css";
+import CustomCursor from "@/components/CustomCursor";
+import { CursorProvider } from "@/context/CursorContext";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({
@@ -19,7 +21,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="overflow-x-hidden">
-        <Providers>{children}</Providers>
+        <CursorProvider>
+          <CustomCursor />
+          <Providers>{children}</Providers>
+        </CursorProvider>
       </body>
     </html>
   );
